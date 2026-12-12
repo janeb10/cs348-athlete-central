@@ -1,5 +1,9 @@
 import express from 'express';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { pool } from './db.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 app.use(express.json());
@@ -208,4 +212,8 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Server error' });
 });
 
-app.listen(3001, () => console.log('API running on http://localhost:3001'));
+// In production, Express also serves the built React app (npm run build -> dist/)
+app.use(express.static(path.join(__dirname, '..', 'dist')));
+
+const PORT = Number(process.env.PORT) || 3001;
+app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
