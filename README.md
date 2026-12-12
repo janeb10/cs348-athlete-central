@@ -97,7 +97,7 @@ COMMIT;
 - Verifying some of the forumals required for rowing calculations
 - Debugging setup problems
 - Helped debug my setup for the API routes for the dropdowns, insert/update/delete, and the input validation and error handling
-  -Formatting the README
+- Formatting the README
 
 **How I verified and modified the output:**
 
